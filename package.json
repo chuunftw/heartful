@@ -1,0 +1,19 @@
+{
+  "name": "heartful",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && vite build",
+    "db": "wrangler d1 migrations apply heartful --local",
+    "dev": "npm run build && npm run db && wrangler dev --local",
+    "test": "node --test test/*.mjs",
+    "test:browser": "node test/browser.js"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "wrangler": "^4.172.1"
+  }
+}

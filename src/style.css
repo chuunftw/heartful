@@ -1,0 +1,100 @@
+* { box-sizing: border-box }
+:root {
+  color: #392d29;
+  background: #f1ece5;
+  font: 16px/1.5 system-ui, sans-serif;
+  --red: #973639;
+  --paper: #fffaf0;
+}
+body { margin: 0 auto 4rem; max-width: 840px; padding: 0 20px }
+header { text-align: center; padding: 26px 0 8px }
+header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: italic bold 40px Georgia, serif;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+header svg { transform: rotate(-10deg) }
+a { color: var(--red); overflow-wrap: anywhere }
+button, .share a {
+  font: 600 15px/1.3 system-ui, sans-serif;
+  min-height: 44px;
+  border-radius: 24px;
+  padding: 10px 19px;
+  border: 1px solid #d5c9bc;
+  color: #524039;
+  background: #fffcf6;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { opacity: .48; cursor: default }
+.primary { color: white; background: var(--red); border-color: var(--red) }
+button:enabled:hover { filter: brightness(.94) }
+:focus-visible { outline: 3px solid #477281; outline-offset: 3px }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f1ece5f5;
+}
+.toolbar > :last-child { margin-left: auto }
+.paper, .share {
+  position: relative;
+  padding: 6% 5%;
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px #57361124, 0 8px 32px #57361110;
+  font: italic clamp(20px, 4vw, 30px)/1.4 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.paper::before {
+  content: '';
+  float: right;
+  width: 16%;
+  aspect-ratio: 1.4;
+  margin: -2% -1% 0 1%;
+  background: url('./stamp.svg') center/contain no-repeat;
+}
+.paper input {
+  width: 65%;
+  background: transparent;
+  color: #273856;
+  font: inherit;
+  border: 0;
+  border-bottom: 1px dashed #bfb19d;
+  border-radius: 0;
+}
+.paper input::placeholder { color: #978c7d }
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1/2;
+  clear: both;
+  margin: 4% 0;
+  background: linear-gradient(transparent calc(100% - 1px), #ccd4d2 0) 0 0 / 100% 3.125%;
+}
+.notice, .error { font-size: 15px; color: #69564c; margin: 8px 0 16px }
+.error { color: var(--red) }
+.share { font: inherit; text-align: center; margin-top: 24px }
+.share h1, .share h2 { font: italic 34px Georgia, serif }
+.share input { width: 100%; font: inherit; padding: 12px; margin-bottom: 16px }
+.share a { display: inline-block; text-decoration: none }
+@media (max-width: 540px) {
+  body { padding: 0 10px }
+  header { padding-top: 14px }
+  header a { font-size: 32px }
+  button, .share a { padding: 9px 12px; font-size: 14px }
+  .toolbar { gap: 5px }
+}
+
+.paper p { margin: 0 }
+.error:empty { display:none }
+.paper canvas { user-select: none; -webkit-user-select: none }

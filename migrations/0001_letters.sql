@@ -1,0 +1,6 @@
+﻿CREATE TABLE letters (
+  path TEXT PRIMARY KEY NOT NULL,
+  snapshot TEXT NOT NULL
+);
+CREATE TRIGGER locked BEFORE UPDATE ON letters
+BEGIN SELECT RAISE(ABORT, 'Letter is locked'); END;
